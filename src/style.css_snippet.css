@@ -1,0 +1,62 @@
+/* Redesigned Active X State */
+.hamburger.active .bar:nth-child(1) {
+    transform: translateY(8.5px) rotate(45deg);
+    background-color: var(--gold-color);
+}
+
+.hamburger.active .bar:nth-child(2) {
+    opacity: 0;
+    transform: translateX(10px);
+}
+
+.hamburger.active .bar:nth-child(3) {
+    transform: translateY(-8.5px) rotate(-45deg);
+    background-color: var(--gold-color);
+}
+
+@media (max-width: 992px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .header-bottom {
+        position: fixed;
+        top: 60px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 60px);
+        background: #ffffff;
+        transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 10000;
+        overflow-y: auto;
+        padding: 40px 0;
+        box-shadow: 10px 0 30px rgba(0,0,0,0.1);
+        display: block !important;
+    }
+
+    .header-bottom.active {
+        left: 0;
+    }
+
+    .header-bottom .nav-list {
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 0;
+    }
+
+    .header-bottom .nav-list li {
+        width: 100%;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .header-bottom .nav-list a {
+        display: block;
+        padding: 20px 0;
+        font-size: 1.2rem;
+        letter-spacing: 3px;
+        color: #111 !important;
+        text-decoration: none;
+    }
+}
